@@ -135,3 +135,15 @@ Object >> removePropertyAt: aSymbol ifAbsent: aBlock [
 Object >> setEvents: anActionMapOrNil [
 	^ EventManager actionMapFor: self put: anActionMapOrNil
 ]
+
+{ #category : '*Porpoise-Core' }
+Object >> whileMutableDo: aNiladicBlock [ 
+	"Evaluate and answer the result of the <niladicBlock> argument while the receiver is 
+	temporarily made mutable."
+
+	^self isImmutable 
+		ifTrue: 
+			[self isImmutable: false.
+			aNiladicBlock ensure: [self isImmutable: true]]
+		ifFalse: [aNiladicBlock value]
+]
